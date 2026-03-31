@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --background: #eef2f6;
+  --background-soft: #f8fafc;
+  --foreground: #142033;
+  --surface: rgba(250, 252, 255, 0.9);
+  --surface-strong: #ffffff;
+  --sidebar: linear-gradient(180deg, #dce8f8 0%, #edf4fb 100%);
+  --table-head: #edf4fb;
+  --card-border: rgba(20, 32, 51, 0.12);
+  --muted: #5b6b81;
+  --accent: #1f6fb2;
+  --accent-strong: #124d80;
+  --accent-soft: #dcecff;
+  --success: #2f7d4a;
+  --danger: #aa3d2c;
+  --shadow: 0 24px 60px rgba(17, 34, 68, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-space-grotesk);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), sans-serif;
+  background-image:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.92), transparent 20rem),
+    radial-gradient(circle at top right, rgba(146, 192, 240, 0.35), transparent 22rem),
+    linear-gradient(180deg, #eef4fb 0%, #e8eef7 48%, #e2e8f1 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(196, 107, 45, 0.2);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.panel-surface {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 251, 255, 0.96)),
+    var(--surface);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.section-title {
+  font-family: var(--font-space-grotesk), sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  background: rgba(255, 248, 238, 0.72);
+  border: 1px solid rgba(76, 50, 29, 0.1);
+}
+
+.data-grid {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+    linear-gradient(90deg, rgba(112, 87, 70, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(112, 87, 70, 0.09) 1px, transparent 1px);
+  background-size: auto, 1.4rem 1.4rem, 1.4rem 1.4rem;
+}
+
+.fade-up {
+  animation: fade-up 650ms ease-out both;
+}
+
+.fade-up-delay {
+  animation: fade-up 850ms ease-out both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
